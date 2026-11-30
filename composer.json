@@ -27,7 +27,7 @@
         "symfony/framework-bundle": "8.1.*",
         "symfony/messenger": "8.1.*",
         "symfony/monolog-bundle": "^4",
-        "symfony/runtime": "8.1.*",
+        "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.1.*",
         "symfony/uid": "8.1.*",
         "symfony/webhook": "8.1.*",
@@ -51,7 +51,7 @@
         "squizlabs/php_codesniffer": "^4.0",
         "symfony/http-client": "8.1.*",
         "symfony/maker-bundle": "^1.40",
-        "symfony/phpunit-bridge": "8.1.*",
+        "symfony/phpunit-bridge": "8.2.*",
         "webignition/wait-for": "^0.2.0"
     },
     "config": {
