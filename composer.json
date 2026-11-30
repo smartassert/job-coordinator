@@ -20,18 +20,18 @@
         "smartassert/worker-client": "^15.0",
         "smartassert/worker-manager-client": "^16.1",
         "smartassert/worker-message-failed-event-bundle": "^4",
-        "symfony/console": "8.1.*",
-        "symfony/doctrine-messenger": "8.1.*",
-        "symfony/dotenv": "8.1.*",
+        "symfony/console": "8.2.*",
+        "symfony/doctrine-messenger": "8.2.*",
+        "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "8.1.*",
-        "symfony/messenger": "8.1.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/messenger": "8.2.*",
         "symfony/monolog-bundle": "^4",
-        "symfony/runtime": "8.1.*",
-        "symfony/security-bundle": "8.1.*",
-        "symfony/uid": "8.1.*",
-        "symfony/webhook": "8.1.*",
-        "symfony/yaml": "8.1.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/uid": "8.2.*",
+        "symfony/webhook": "8.2.*",
+        "symfony/yaml": "8.2.*",
         "webignition/symfony-messenger-delay-middleware": "^0.1.0"
     },
     "require-dev": {
@@ -49,9 +49,9 @@
         "smartassert/test-authenticaton-provider-bundle": "^6",
         "smartassert/test-sources-client": "^0.5.0",
         "squizlabs/php_codesniffer": "^4.0",
-        "symfony/http-client": "8.1.*",
+        "symfony/http-client": "8.2.*",
         "symfony/maker-bundle": "^1.40",
-        "symfony/phpunit-bridge": "8.1.*",
+        "symfony/phpunit-bridge": "8.2.*",
         "webignition/wait-for": "^0.2.0"
     },
     "config": {
@@ -206,7 +206,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     }
 }

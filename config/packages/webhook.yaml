@@ -1,5 +1,7 @@
 framework:
   webhook:
+    no_private_network:
+      enabled: false
     routing:
       sources.serialized_suite.state_changed:
         service: Symfony\Component\Webhook\Client\RequestParser
