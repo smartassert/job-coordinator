@@ -23,10 +23,16 @@ class NotifyUrlFactoryTest extends WebTestCase
     }
 
     #[DataProvider('urlIsNonEmptyStringDataProvider')]
-    public function testUrlIsNonEmptyString(RemoteEventType $remoteEventType): void
+    public function testGeneratedUrl(RemoteEventType $remoteEventType): void
     {
+        $selfUrl = self::getContainer()->getParameter('self_url');
+        self::assertIsString($selfUrl);
+        self::assertNotEmpty($selfUrl);
+
         $url = $this->factory->create($remoteEventType);
-        self::assertNotEmpty($url);
+        self::assertStringStartsWith($selfUrl, $url);
+
+        self::assertSame($selfUrl . '/notify/' . $remoteEventType->value, $url);
     }
 
     /**

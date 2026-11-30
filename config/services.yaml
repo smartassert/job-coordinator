@@ -26,6 +26,7 @@ parameters:
     results_notify_secret: '%env(string:RESULTS_NOTIFY_SECRET)%'
     worker_manager_notify_secret: '%env(string:WORKER_MANAGER_NOTIFY_SECRET)%'
     notify_url: '%env(string:SELF_URL)%/notify'
+    self_url: '%env(string:SELF_URL)%'
 
 services:
     # default configuration for services in *this* file
