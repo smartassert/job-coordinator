@@ -19,11 +19,15 @@ abstract class AbstractHealthCheckTest extends AbstractApplicationTest
 
         self::assertIsArray($responseData);
 
-        $expectedResponseData = [
-            'database_connection' => true,
-            'database_entities' => true,
-        ];
-
-        Assert::assertSame($expectedResponseData, $responseData);
+        Assert::assertSame(
+            [
+                'identifier' => 'job-coordinator',
+                'status' => [
+                    'database_connection' => true,
+                    'database_entities' => true,
+                ],
+            ],
+            $responseData,
+        );
     }
 }

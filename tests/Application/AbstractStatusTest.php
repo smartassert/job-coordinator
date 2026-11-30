@@ -19,12 +19,16 @@ abstract class AbstractStatusTest extends AbstractApplicationTest
 
         self::assertIsArray($responseData);
 
-        $expectedResponseData = [
-            'ready' => $this->getExpectedReadyValue(),
-            'version' => $this->getExpectedVersion(),
-        ];
-
-        Assert::assertSame($expectedResponseData, $responseData);
+        Assert::assertSame(
+            [
+                'identifier' => 'job-coordinator',
+                'status' => [
+                    'ready' => $this->getExpectedReadyValue(),
+                    'version' => $this->getExpectedVersion(),
+                ],
+            ],
+            $responseData,
+        );
     }
 
     abstract protected function getExpectedReadyValue(): bool;
