@@ -17,8 +17,8 @@ use App\Tests\Services\Factory\JobFactory;
 use App\Tests\Services\Generator\Id;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Messenger\Stamp\DelayStamp;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
-use webignition\SymfonyMessengerDelayMiddleware\NonDelayedStamp;
 
 class IsWorkerReadyMessageDispatcherTest extends WebTestCase
 {
@@ -59,7 +59,7 @@ class IsWorkerReadyMessageDispatcherTest extends WebTestCase
         return [
             MachineIsActiveEvent::class => [
                 'expectedListenedForEvent' => MachineIsActiveEvent::class,
-                'expectedMethod' => 'dispatchImmediately',
+                'expectedMethod' => 'dispatch',
             ],
             MessageNotHandleableEvent::class => [
                 'expectedListenedForEvent' => MessageNotHandleableEvent::class,
@@ -68,7 +68,7 @@ class IsWorkerReadyMessageDispatcherTest extends WebTestCase
         ];
     }
 
-    public function testDispatchImmediatelyNotReady(): void
+    public function testDispatchNotReady(): void
     {
         $jobId = Id::generate();
 
@@ -99,12 +99,12 @@ class IsWorkerReadyMessageDispatcherTest extends WebTestCase
         ;
 
         $dispatcher = new IsWorkerReadyMessageDispatcher($messageDispatcher, $assessor);
-        $dispatcher->dispatchImmediately($event);
+        $dispatcher->dispatch($event);
 
         self::assertCount(0, $this->messengerTransport->getSent());
     }
 
-    public function testDispatchImmediatelySuccess(): void
+    public function testDispatchSuccess(): void
     {
         $jobId = Id::generate();
 
@@ -124,7 +124,7 @@ class IsWorkerReadyMessageDispatcherTest extends WebTestCase
 
         $event = new MachineIsActiveEvent($machineIpAddress, $machine);
 
-        $this->dispatcher->dispatchImmediately($event);
+        $this->dispatcher->dispatch($event);
 
         $expectedMessage = new IsWorkerReadyMessage($jobId);
 
@@ -134,7 +134,15 @@ class IsWorkerReadyMessageDispatcherTest extends WebTestCase
         $dispatchedEnvelope = $envelopes[0];
         self::assertEquals($expectedMessage, $dispatchedEnvelope->getMessage());
 
-        self::assertEquals([new NonDelayedStamp()], $dispatchedEnvelope->all(NonDelayedStamp::class));
+        $messageDelays = self::getContainer()->getParameter('message_delays');
+        \assert(is_array($messageDelays));
+
+        self::assertEquals(
+            [
+                new DelayStamp($messageDelays[IsWorkerReadyMessage::class]),
+            ],
+            $dispatchedEnvelope->all(DelayStamp::class)
+        );
     }
 
     public function testRedispatch(): void

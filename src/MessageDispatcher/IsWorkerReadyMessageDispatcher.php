@@ -25,7 +25,7 @@ readonly class IsWorkerReadyMessageDispatcher implements EventSubscriberInterfac
     {
         return [
             MachineIsActiveEvent::class => [
-                ['dispatchImmediately', 100],
+                ['dispatch', 100],
             ],
             MessageNotHandleableEvent::class => [
                 ['redispatch', 100],
@@ -33,7 +33,7 @@ readonly class IsWorkerReadyMessageDispatcher implements EventSubscriberInterfac
         ];
     }
 
-    public function dispatchImmediately(MachineIsActiveEvent $event): void
+    public function dispatch(MachineIsActiveEvent $event): void
     {
         $message = new IsWorkerReadyMessage($event->getJobId());
         $readiness = $this->readinessAssessor->isReady($message->getJobId());
@@ -41,7 +41,7 @@ readonly class IsWorkerReadyMessageDispatcher implements EventSubscriberInterfac
             return;
         }
 
-        $this->messageDispatcher->dispatchWithNonDelayedStamp($message);
+        $this->messageDispatcher->dispatch($message);
     }
 
     public function redispatch(MessageNotHandleableEvent $event): void
